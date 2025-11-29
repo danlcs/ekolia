@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EKOLIA - Moeda Ecológica</title>
+    <style>
+        :root {
+            --verde-profundo: #0A5C36;
+            --verde-medio: #1E8449;
+            --verde-claro: #27AE60;
+            --dourado: #D4AF37;
+            --dourado-claro: #F1C40F;
+            --branco: #FFFFFF;
+            --creme: #FCF9F0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--creme);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--verde-profundo) 0%, var(--verde-medio) 100%);
+            color: var(--branco);
+            padding: 2rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo span {
+            color: var(--dourado);
+        }
+        
+        .tagline {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+        }
+        
+        .header-decoration {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="%23D4AF37" d="M50,10 C60,20 70,30 80,40 C90,50 95,60 90,70 C85,80 70,85 50,90 C30,85 15,80 10,70 C5,60 10,50 20,40 C30,30 40,20 50,10 Z"/></svg>');
+            background-size: 150px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        section {
+            margin-bottom: 3rem;
+            padding: 2.5rem;
+            background-color: var(--branco);
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+        
+        h1, h2, h3 {
+            color: var(--verde-profundo);
+            margin-bottom: 1.5rem;
+        }
+        
+        h2 {
+            border-bottom: 3px solid var(--dourado);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+        
+        .highlight {
+            color: var(--verde-medio);
+            font-weight: 600;
+        }
+        
+        .what-is {
+            text-align: center;
+        }
+        
+        .what-is p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .origin {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        .origin-content {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        .origin-image {
+            flex: 1;
+            min-width: 250px;
+            background-color: var(--verde-claro);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--branco);
+            font-size: 1.5rem;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .design {
+            background: linear-gradient(135deg, var(--verde-profundo) 0%, var(--verde-medio) 100%);
+            color: var(--branco);
+        }
+        
+        .design h2 {
+            color: var(--dourado);
+            border-bottom-color: var(--dourado-claro);
+        }
+        
+        .design-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .design-item {
+            flex: 1;
+            min-width: 250px;
+            padding: 1.5rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            border-left: 4px solid var(--dourado);
+        }
+        
+        .how-works {
+            text-align: center;
+        }
+        
+        .process {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        
+        .process-step {
+            flex: 1;
+            min-width: 200px;
+            max-width: 250px;
+            padding: 2rem 1rem;
+            background-color: var(--creme);
+            border-radius: 8px;
+            text-align: center;
+            border-top: 4px solid var(--verde-claro);
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: var(--verde-medio);
+            color: var(--branco);
+            border-radius: 50%;
+            line-height: 40px;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+        
+        .innovation {
+            background-color: var(--creme);
+        }
+        
+        .innovation-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .innovation-item {
+            flex: 1;
+            min-width: 250px;
+            padding: 1.5rem;
+            background-color: var(--branco);
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        
+        .innovation-icon {
+            color: var(--dourado);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .cta {
+            text-align: center;
+            padding: 3rem;
+            background: linear-gradient(135deg, var(--verde-medio) 0%, var(--verde-claro) 100%);
+            color: var(--branco);
+            border-radius: 12px;
+        }
+        
+        .cta h2 {
+            color: var(--branco);
+            border-bottom: 3px solid var(--dourado);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 1rem 2.5rem;
+            background-color: var(--dourado);
+            color: var(--verde-profundo);
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .cta-button:hover {
+            background-color: var(--dourado-claro);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        footer {
+            background-color: var(--verde-profundo);
+            color: var(--branco);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--dourado);
+        }
+        
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            .tagline {
+                font-size: 1.2rem;
+            }
+            
+            section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-decoration"></div>
+        <div class="header-content">
+            <div class="logo">🌿<span>EKOLIA</span>🌿</div>
+            <div class="tagline">A moeda que transforma preservação em valor real</div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section class="what-is">
+            <h2>O QUE É A EKOLIA?</h2>
+            <p>A <span class="highlight">EKOLIA</span> é uma moeda ecológica criada para unir economia, tecnologia e conservação ambiental. Seu valor está diretamente ligado a ações reais de preservação da Amazônia, como reflorestamento e apoio às comunidades tradicionais.</p>
+        </section>
+        
+        <section class="origin">
+            <div class="origin-content">
+                <h2>ORIGEM DA MOEDA</h2>
+                <p>A EKOLIA nasceu de uma aliança entre pesquisadores ambientais, comunidades indígenas da Amazônia, centros de inovação tecnológica e organizações internacionais de conservação.</p>
+                <p>Esta colaboração única garante que a moeda tenha bases sólidas tanto no conhecimento tradicional quanto nas mais avançadas tecnologias digitais.</p>
+            </div>
+            <div class="origin-image">
+                Aliança pela Amazônia
+            </div>
+        </section>
+        
+        <section class="design">
+            <h2>SIGNIFICADO DO DESIGN</h2>
+            <div class="design-items">
+                <div class="design-item">
+                    <h3>Fundo Verde Profundo</h3>
+                    <p>Representa a força vital da Amazônia e sua importância para o clima global.</p>
+                </div>
+                <div class="design-item">
+                    <h3>Detalhes Dourados</h3>
+                    <p>Simboliza o "ouro verde" da floresta: biodiversidade, água, oxigênio e natureza.</p>
+                </div>
+                <div class="design-item">
+                    <h3>Folhas Duplas</h3>
+                    <p>Expressa renovação, reflorestamento e a união entre humanidade e natureza.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="how-works">
+            <h2>COMO FUNCIONA?</h2>
+            <p>Vamos transformar a preservação em valor real</p>
+            <div class="process">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h3>Ações de Preservação</h3>
+                    <p>Comunidades realizam atividades de reflorestamento e conservação</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h3>Verificação</h3>
+                    <p>Tecnologia valida as ações através de imagens de satélite e sensores</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h3>Emissão de EKOLIA</h3>
+                    <p>Moedas são emitidas proporcionalmente ao impacto ambiental positivo</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h3>Circulação</h3>
+                    <p>As moedas podem ser trocadas por bens, serviços ou convertidas</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="innovation">
+            <h2>POR QUE A EKOLIA É INOVADORA?</h2>
+            <div class="innovation-items">
+                <div class="innovation-item">
+                    <div class="innovation-icon">✓</div>
+                    <div>
+                        <h3>Conexão Direta</h3>
+                        <p>Conecta preservação ambiental a valor econômico real</p>
+                    </div>
+                </div>
+                <div class="innovation-item">
+                    <div class="innovation-icon">✓</div>
+                    <div>
+                        <h3>Incentivo à Ação</h3>
+                        <p>Incentiva ações ambientais significativas e sustentáveis</p>
+                    </div>
+                </div>
+                <div class="innovation-item">
+                    <div class="innovation-icon">✓</div>
+                    <div>
+                        <h3>Fortalecimento Comunitário</h3>
+                        <p>Fortalece comunidades amazônicas através de benefícios diretos</p>
+                    </div>
+                </div>
+                <div class="innovation-item">
+                    <div class="innovation-icon">✓</div>
+                    <div>
+                        <h3>Transparência Tecnológica</h3>
+                        <p>Serve com transparência através de tecnologia digital</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="cta">
+            <h2>JUNTE-SE A ESSA REVOLUÇÃO VERDE</h2>
+            <p>Participe da transformação que valoriza quem preserva a Amazônia</p>
+            <a href="#" class="cta-button">Saiba Como Participar</a>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">EKOLIA</div>
+            <p>Moeda Ecológica - Transformando preservação em valor real</p>
+            <p>🌿 Unindo economia, tecnologia e conservação ambiental 🌿</p>
+        </div>
+    </footer>
+</body>
+</html>
