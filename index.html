@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AmazonChain - Monitoramento e Preservação Ambiental com Blockchain</title>
+    <style>
+        :root {
+            --verde-musgo: #556B2F;
+            --creme: #F5F5DC;
+            --verde-escuro: #2E4600;
+            --verde-claro: #8A9A5B;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--creme);
+            color: var(--verde-escuro);
+            line-height: 1.6;
+            background-image: url(telespires.jpg);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        header {
+            background-color: var(--verde-musgo);
+            color: var(--creme);
+            padding: 1.5rem 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+        
+        nav {
+            background-color: var(--verde-escuro);
+            padding: 1rem 0;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+        
+        nav li {
+            margin: 0 1.5rem;
+        }
+        
+        nav a {
+            color: var(--creme);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--verde-claro);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        h1, h2, h3 {
+            color: var(--verde-musgo);
+            margin-bottom: 1rem;
+        }
+        
+        h2 {
+            border-bottom: 2px solid var(--verde-claro);
+            padding-bottom: 0.5rem;
+        }
+        
+        .problem-solution {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        .problem, .solution {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .problem ul, .solution ul {
+            margin-left: 1.5rem;
+        }
+        
+        .problem li, .solution li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .architecture {
+            text-align: center;
+        }
+        
+        .arch-diagram {
+            max-width: 100%;
+            margin: 1.5rem 0;
+            border: 1px solid var(--verde-claro);
+            border-radius: 8px;
+            padding: 1rem;
+            background-color: #f9f9f9;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+        
+        .tech-category {
+            flex: 1;
+            min-width: 200px;
+            background-color: var(--creme);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--verde-musgo);
+        }
+        
+        .target-audience {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+        
+        .audience-group {
+            flex: 1;
+            min-width: 250px;
+            padding: 1.5rem;
+            background-color: var(--creme);
+            border-radius: 8px;
+        }
+        
+        .audience-group h3 {
+            color: var(--verde-escuro);
+        }
+        
+        .roadmap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+        
+        .phase {
+            flex: 1;
+            min-width: 250px;
+            padding: 1.5rem;
+            background-color: var(--creme);
+            border-radius: 8px;
+            border-top: 4px solid var(--verde-musgo);
+        }
+        
+        .metrics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+        
+        .metric-card {
+            flex: 1;
+            min-width: 200px;
+            padding: 1.5rem;
+            text-align: center;
+            background-color: white;
+            border-radius: 8px;
+            border: 1px solid var(--verde-claro);
+        }
+        
+        .metric-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--verde-musgo);
+            margin-bottom: 0.5rem;
+        }
+        
+        .cta {
+            text-align: center;
+            padding: 3rem;
+            background-color: var(--verde-musgo);
+            color: var(--creme);
+            border-radius: 8px;
+        }
+        
+        .cta h2 {
+            color: var(--creme);
+            border-bottom: none;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 0.8rem 2rem;
+            background-color: var(--creme);
+            color: var(--verde-musgo);
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        
+        .cta-button:hover {
+            background-color: var(--verde-claro);
+            color: var(--creme);
+        }
+        
+        footer {
+            background-color: var(--verde-escuro);
+            color: var(--creme);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav li {
+                margin: 0.5rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">EKOΛIA</div>
+        <div class="tagline">Plataforma de Monitoramento e Preservação Ambiental com Blockchain</div>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#problema">Problema</a></li>
+            <li><a href="#solucao">Solução</a></li>
+            <li><a href="#arquitetura">Arquitetura</a></li>
+            <li><a href="#publico">Público-Alvo</a></li>
+            <li><a href="#roadmap">Roadmap</a></li>
+            <li><a href="#metricas">Métricas</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <section id="problema">
+            <h2>🎯 O Problema</h2>
+            <div class="problem-solution">
+                <div class="problem">
+                    <h3>Desafios na Preservação da Amazônia</h3>
+                    <ul>
+                        <li>Desmatamento ilegal difícil de monitorar em tempo real</li>
+                        <li>Falta de transparência na cadeia de preservação ambiental</li>
+                        <li>Baixo engajamento da população local em ações de conservação</li>
+                        <li>Dificuldade de validação de dados ambientais por múltiplas fontes</li>
+                        <li>Ausência de incentivos diretos para quem preserva</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section id="solucao">
+            <h2>💡 Nossa Solução</h2>
+            <div class="problem-solution">
+                <div class="solution">
+                    <h3>EKOΛIA - Plataforma Integrada</h3>
+                    <ul>
+                        <li><strong>Coleta de Dados Descentralizada:</strong> Aplicativo móvel, imagens de satélite, sensores IoT</li>
+                        <li><strong>Validação Inteligente:</strong> IA + validação humana para precisão de 99%</li>
+                        <li><strong>Blockchain para Transparência:</strong> Registro imutável de todas as ações</li>
+                        <li><strong>Sistema de Recompensas:</strong> FlorestaCoins por ações de preservação verificadas</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section id="arquitetura">
+            <h2>🏗️ Arquitetura Técnica</h2>
+            <div class="architecture">
+                <div class="arch-diagram">
+                    <p>┌─────────────────┐</p>
+                    <p>│   Frontend      │</p>
+                    <p>│  (Mobile/Web)   │</p>
+                    <p>└────────┬────────┘</p>
+                    <p>         │</p>
+                    <p>┌────────▼────────┐</p>
+                    <p>│   API Gateway   │</p>
+                    <p>└────────┬────────┘</p>
+                    <p>         │</p>
+                    <p>    ┌────┴────┐</p>
+                    <p>    │         │</p>
+                    <p>┌───▼──┐  ┌──▼────┐</p>
+                    <p>│  IA  │  │Backend│</p>
+                    <p>│Engine│  │ Node  │</p>
+                    <p>└───┬──┘  └──┬────┘</p>
+                    <p>    │        │</p>
+                    <p>    └────┬───┘</p>
+                    <p>         │</p>
+                    <p>┌────────▼────────┐</p>
+                    <p>│   Blockchain    │</p>
+                    <p>│ (Smart Contract)│</p>
+                    <p>└─────────────────┘</p>
+                </div>
+                
+                <h3>Stack Tecnológico</h3>
+                <div class="tech-stack">
+                    <div class="tech-category">
+                        <h4>Frontend</h4>
+                        <p>React Native (mobile)</p>
+                        <p>Next.js (web dashboard)</p>
+                        <p>Mapbox para visualização</p>
+                    </div>
+                    <div class="tech-category">
+                        <h4>Backend</h4>
+                        <p>Node.js com Express</p>
+                        <p>PostgreSQL</p>
+                        <p>MongoDB</p>
+                    </div>
+                    <div class="tech-category">
+                        <h4>IA/ML</h4>
+                        <p>TensorFlow</p>
+                        <p>OpenCV</p>
+                        <p>Modelos pré-treinados</p>
+                    </div>
+                    <div class="tech-category">
+                        <h4>Blockchain</h4>
+                        <p>Ethereum/Polygon</p>
+                        <p>Smart Contracts</p>
+                        <p>IPFS</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="publico">
+            <h2>👥 Público-Alvo</h2>
+            <div class="target-audience">
+                <div class="audience-group">
+                    <h3>Primário</h3>
+                    <p>Comunidades locais da Amazônia</p>
+                    <p>Ambientalistas e ativistas</p>
+                    <p>Pequenos agricultores</p>
+                </div>
+                <div class="audience-group">
+                    <h3>Secundário</h3>
+                    <p>ONGs ambientais</p>
+                    <p>Empresas com metas ESG</p>
+                    <p>Governos</p>
+                    <p>Pesquisadores</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="roadmap">
+            <h2>🚀 Roadmap de Desenvolvimento</h2>
+            <div class="roadmap">
+                <div class="phase">
+                    <h3>Fase 1 - MVP (3 meses)</h3>
+                    <p>Aplicativo básico de coleta</p>
+                    <p>Smart contract para tokens</p>
+                    <p>IA simples de validação</p>
+                    <p>Dashboard web</p>
+                    <p>Piloto em 2 comunidades</p>
+                </div>
+                <div class="phase">
+                    <h3>Fase 2 - Expansão (6 meses)</h3>
+                    <p>Integração com satélites</p>
+                    <p>Rede de validadores</p>
+                    <p>Marketplace de produtos</p>
+                    <p>Expansão para 10 comunidades</p>
+                    <p>Parcerias com 5 ONGs</p>
+                </div>
+                <div class="phase">
+                    <h3>Fase 3 - Escala (12 meses)</h3>
+                    <p>Créditos de carbono tokenizados</p>
+                    <p>API para empresas</p>
+                    <p>Integração com sensores IoT</p>
+                    <p>Expansão nacional</p>
+                    <p>50.000 usuários ativos</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="metricas">
+            <h2>📊 Métricas de Sucesso</h2>
+            <div class="metrics">
+                <div class="metric-card">
+                    <div class="metric-value">5.672</div>
+                    <p>usuários cadastrados</p>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">93.127</div>
+                    <p>imagens validadas</p>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">53</div>
+                    <p>empresas parceiras</p>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">+10.000</div>
+                    <p>hectares monitorados</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="cta">
+            <p>EKOΛIA não é apenas uma plataforma - é um movimento de preservação ambiental democratizado, transparente e economicamente viável.</p>
+            <p>Estamos prontos para transformar a forma como protegemos a Amazônia. Junte-se a nós!</p>
+            <a href="#" class="cta-button">Saiba Mais</a>
+        </section>
+    </div>
+    
+    <footer>
+        <p>EKOΛIA - Plataforma de Monitoramento e Preservação Ambiental com Blockchain</p>
+        <p>🌳 Preservando a Amazônia com Tecnologia 🌳</p>
+    </footer>
+</body>
+</html>
